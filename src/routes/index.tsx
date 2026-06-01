@@ -158,7 +158,7 @@ function Hero() {
     <section id="top" className="relative min-h-screen overflow-hidden pt-32">
       <div className="container-x mx-auto max-w-[1400px]">
         <div className="flex items-center justify-between text-xs uppercase tracking-[0.25em] text-muted-foreground">
-          <span>Creative Portfolio — 2026</span>
+          <span className="whitespace-pre-line">uprising personal brand{"\n"}</span>
           <span className="hidden md:inline">→ Available for projects</span>
         </div>
 
