@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import heroPortrait from "@/assets/hero-portrait.jpg";
+import heroPortraitAsset from "@/assets/aditri-portrait.jpg.asset.json";
+const heroPortrait = heroPortraitAsset.url;
 import projWebsite from "@/assets/project-website.jpg";
 import projInfographic from "@/assets/project-infographic.jpg";
 import projPresentation from "@/assets/project-presentation.jpg";
