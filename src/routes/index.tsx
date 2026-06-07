@@ -446,7 +446,7 @@ function Contact() {
           {[
             { l: "Email", v: "shriaditrigaur@gmail.com", h: "mailto:shriaditrigaur@gmail.com" },
             { l: "WhatsApp", v: "+91 9354074676", h: "https://wa.me/919354074676" },
-            { l: "LinkedIn", v: "https://www.linkedin.com/in/aditri-gaur-180b3940b/", h: "https://www.linkedin.com/in/aditri-gaur-180b3940b/" },
+            { l: "LinkedIn", v: "linkedin.com/in/aditri-gaur-180b3940b/", h: "https://www.linkedin.com/in/aditri-gaur-180b3940b/" },
             { l: "GitHub", v: "@aditri-gaur", h: "https://github.com/aditri-gaur" },
             { l: "Resume", v: "Coming Soon", h: "#" },
           ].map((c) => (
