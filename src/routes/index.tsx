@@ -438,14 +438,14 @@ function Contact() {
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
             <a href="mailto:shriaditrigaur@gmail.com" className="pill-solid">Hire Me</a>
-            <a href="https://wa.me/917838290248" target="_blank" rel="noreferrer" className="pill-outline">WhatsApp</a>
+            <a href="https://wa.me/919354074676" target="_blank" rel="noreferrer" className="pill-outline">WhatsApp</a>
             <a href="mailto:shriaditrigaur@gmail.com" className="pill-outline">Book a Consultation</a>
           </div>
         </div>
         <div className="md:col-span-5 space-y-6">
           {[
             { l: "Email", v: "shriaditrigaur@gmail.com", h: "mailto:shriaditrigaur@gmail.com" },
-            { l: "WhatsApp", v: "+91 78382 90248", h: "https://wa.me/917838290248" },
+            { l: "WhatsApp", v: "+91 9354074676", h: "https://wa.me/919354074676" },
             { l: "LinkedIn", v: "Aditri Gaur", h: "https://www.linkedin.com/in/aditri-gaur" },
             { l: "GitHub", v: "@aditri-gaur", h: "https://github.com/aditri-gaur" },
             { l: "Resume", v: "Coming Soon", h: "#" },
