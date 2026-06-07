@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import heroPortrait from "@/assets/aditri-portrait-editorial.png";
+import heroPortraitDesktop from "@/assets/aditri-portrait-desktop.png";
+import heroPortraitTablet from "@/assets/aditri-portrait-editorial.png";
+import heroPortraitMobile from "@/assets/aditri-portrait-mobile.png";
 import projWebsite from "@/assets/project-website.jpg";
 import projInfographic from "@/assets/project-infographic.jpg";
 import projPresentation from "@/assets/project-presentation.jpg";
@@ -165,14 +167,18 @@ function Hero() {
         <div className="relative mt-8 flex flex-col items-center">
           {/* Portrait centered behind */}
           <div className="absolute left-1/2 top-10 -translate-x-1/2">
-            <img
-              src={heroPortrait}
-              alt="Aditri Gaur, AI-Powered Digital Creator"
-              width={1024}
-              height={1280}
-              className="h-[58vh] w-auto max-w-none object-cover grayscale-[20%]"
-              style={{ maskImage: "linear-gradient(to bottom, black 70%, transparent)" }}
-            />
+            <picture>
+              <source media="(min-width: 1024px)" srcSet={heroPortraitDesktop} />
+              <source media="(min-width: 640px)" srcSet={heroPortraitTablet} />
+              <img
+                src={heroPortraitMobile}
+                alt="Aditri Gaur, AI-Powered Digital Creator"
+                width={1024}
+                height={1280}
+                className="h-[58vh] w-auto max-w-none object-cover grayscale-[20%]"
+                style={{ maskImage: "linear-gradient(to bottom, black 70%, transparent)" }}
+              />
+            </picture>
           </div>
 
           {/* Foreground display type — split for portrait peek-through */}
