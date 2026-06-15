@@ -619,3 +619,24 @@ function Footer() {
     </footer>
   );
 }
+
+function FAQSection() {
+  return (
+    <section id="faq" className="container-x mx-auto max-w-[1400px] py-32 border-t border-border" aria-labelledby="faq-heading">
+      <SectionLabel n="08" label="FAQ" />
+      <div className="grid gap-12 md:grid-cols-12">
+        <h2 id="faq-heading" className="md:col-span-5 text-display" style={{ fontSize: "clamp(2.25rem, 6vw, 5rem)" }}>
+          Frequently <span className="text-accent">asked</span>.
+        </h2>
+        <dl className="md:col-span-7 space-y-px bg-border">
+          {FAQ.map((f) => (
+            <div key={f.q} className="bg-background p-6">
+              <dt className="text-display text-lg leading-snug text-cream">{f.q}</dt>
+              <dd className="mt-3 text-sm text-muted-foreground leading-relaxed">{f.a}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
