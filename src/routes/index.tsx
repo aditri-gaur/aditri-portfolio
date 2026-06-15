@@ -260,6 +260,7 @@ function Portfolio() {
       <Experience />
       <Certifications />
       <Testimonials />
+      <FAQSection />
       <Contact />
       <Footer />
     </main>
