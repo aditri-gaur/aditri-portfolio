@@ -137,6 +137,14 @@ const BREADCRUMB_SCHEMA = {
   ],
 };
 
+const STRUCTURED_DATA = [
+  PERSON_SCHEMA,
+  ORGANIZATION_SCHEMA,
+  WEBSITE_SCHEMA,
+  FAQ_SCHEMA,
+  BREADCRUMB_SCHEMA,
+];
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -172,14 +180,7 @@ export const Route = createFileRoute("/")({
     ],
     links: [
       { rel: "canonical", href: SITE_URL },
-      { rel: "preload", as: "image", href: heroPortrait, fetchpriority: "high" },
-    ],
-    scripts: [
-      { type: "application/ld+json", children: JSON.stringify(PERSON_SCHEMA) },
-      { type: "application/ld+json", children: JSON.stringify(ORGANIZATION_SCHEMA) },
-      { type: "application/ld+json", children: JSON.stringify(WEBSITE_SCHEMA) },
-      { type: "application/ld+json", children: JSON.stringify(FAQ_SCHEMA) },
-      { type: "application/ld+json", children: JSON.stringify(BREADCRUMB_SCHEMA) },
+      { rel: "preload", as: "image", href: heroPortrait, fetchPriority: "high" },
     ],
   }),
   component: Portfolio,
@@ -250,6 +251,7 @@ const TESTIMONIALS = [
 function Portfolio() {
   return (
     <main className="min-h-screen bg-background text-foreground">
+      <StructuredData />
       <Nav />
       <Hero />
       <Marquee />
@@ -264,6 +266,20 @@ function Portfolio() {
       <Contact />
       <Footer />
     </main>
+  );
+}
+
+function StructuredData() {
+  return (
+    <>
+      {STRUCTURED_DATA.map((schema, index) => (
+        <script
+          key={index}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        />
+      ))}
+    </>
   );
 }
 
