@@ -6,42 +6,180 @@ import projWebsite from "@/assets/project-website.jpg";
 import projInfographic from "@/assets/project-infographic.jpg";
 import projPresentation from "@/assets/project-presentation.jpg";
 
+const SITE_URL = "https://aditri-portfolio.lovable.app";
+const SITE_TITLE =
+  "Aditri Gaur | AI-Powered Digital Creator | Websites, Presentations & AI Solutions";
+const SITE_DESC =
+  "Helping students, startups, and businesses bring ideas to life through websites, presentations, branding, content creation, and AI-powered digital solutions. Based in Delhi, India.";
+const SITE_KEYWORDS = [
+  "AI Digital Creator",
+  "Portfolio Website Developer",
+  "Canva Designer",
+  "Presentation Designer",
+  "Resume Writing Service",
+  "AI Content Creator",
+  "Infographic Designer",
+  "Freelance Website Developer India",
+  "Canva Designer Delhi",
+  "AI Services India",
+  "Resume Writing India",
+  "Affordable Portfolio Website for Students",
+  "AI-Powered Content Creation Services",
+  "Professional Presentation Design Services",
+  "ATS Resume Writing Services",
+].join(", ");
+
+const FAQ = [
+  {
+    q: "What services does Aditri Gaur offer?",
+    a: "Website design and development, landing pages, PowerPoint and pitch-deck design, Canva graphics, infographics, ATS-friendly resume writing, AI content creation, prompt engineering, and research summaries.",
+  },
+  {
+    q: "Where are you based and do you work with clients outside India?",
+    a: "I'm based in Delhi, India, and work remotely with students, startups, and businesses across India and worldwide.",
+  },
+  {
+    q: "How fast can you deliver a project?",
+    a: "Most projects ship in 1–5 days. Landing pages and Canva graphics often turn around in 24–48 hours.",
+  },
+  {
+    q: "How much does a portfolio website or pitch deck cost?",
+    a: "Pricing is project-based and student-friendly. Share your brief on WhatsApp or email and you'll get a quote within 24 hours.",
+  },
+  {
+    q: "Do you use AI tools in your workflow?",
+    a: "Yes — ChatGPT, Gemini, Claude, NotebookLM, and Perplexity are part of how I research, write, and design faster without compromising quality.",
+  },
+  {
+    q: "Can you write ATS-optimized resumes?",
+    a: "Yes. Resumes are written in plain, parseable formats with keyword targeting so they pass Applicant Tracking Systems and still read well to humans.",
+  },
+];
+
+const PERSON_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Aditri Gaur",
+  jobTitle: "AI-Powered Digital Creator",
+  description: SITE_DESC,
+  email: "mailto:shriaditrigaur@gmail.com",
+  telephone: "+91-9354074676",
+  url: SITE_URL,
+  image: `${SITE_URL}/og-image.png`,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Delhi",
+    addressRegion: "DL",
+    addressCountry: "IN",
+  },
+  knowsAbout: [
+    "Web Design",
+    "Landing Pages",
+    "Presentation Design",
+    "Infographic Design",
+    "Resume Writing",
+    "AI Prompt Engineering",
+    "Content Strategy",
+    "Canva",
+  ],
+  sameAs: [
+    "https://www.linkedin.com/in/aditri-gaur-180b3940b/",
+    "https://github.com/aditri-gaur",
+  ],
+};
+
+const WEBSITE_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Aditri Gaur",
+  url: SITE_URL,
+  inLanguage: "en",
+  potentialAction: {
+    "@type": "SearchAction",
+    target: `${SITE_URL}/?q={search_term_string}`,
+    "query-input": "required name=search_term_string",
+  },
+};
+
+const ORGANIZATION_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Aditri Gaur — AI-Powered Digital Creator",
+  url: SITE_URL,
+  logo: `${SITE_URL}/favicon.ico`,
+  founder: { "@type": "Person", name: "Aditri Gaur" },
+  areaServed: { "@type": "Country", name: "India" },
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: "+91-9354074676",
+    contactType: "customer service",
+    email: "shriaditrigaur@gmail.com",
+    areaServed: "IN",
+    availableLanguage: ["English", "Hindi"],
+  },
+};
+
+const FAQ_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQ.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+
+const BREADCRUMB_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+  ],
+};
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Aditri Gaur — AI-Powered Digital Creator | Websites, Decks & AI Content" },
-      {
-        name: "description",
-        content:
-          "Aditri Gaur helps startups, students, and businesses turn ideas into modern websites, presentations, infographics, and AI-powered content. Hire an AI-Powered Digital Creator.",
-      },
-      { property: "og:title", content: "Aditri Gaur — AI-Powered Digital Creator" },
-      {
-        property: "og:description",
-        content:
-          "Websites, landing pages, presentations, infographics, and AI workflows — designed to convert.",
-      },
+      { title: SITE_TITLE },
+      { name: "description", content: SITE_DESC },
+      { name: "keywords", content: SITE_KEYWORDS },
+      { name: "author", content: "Aditri Gaur" },
+      { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
+      { name: "googlebot", content: "index, follow" },
+      // Geo / local SEO
+      { name: "geo.region", content: "IN-DL" },
+      { name: "geo.placename", content: "Delhi, India" },
+      { name: "geo.position", content: "28.6139;77.2090" },
+      { name: "ICBM", content: "28.6139, 77.2090" },
+      // Open Graph
+      { property: "og:title", content: SITE_TITLE },
+      { property: "og:description", content: SITE_DESC },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "/" },
+      { property: "og:url", content: SITE_URL },
+      { property: "og:site_name", content: "Aditri Gaur" },
+      { property: "og:locale", content: "en_IN" },
+      { property: "og:image", content: `${SITE_URL}/og-image.png` },
+      { property: "og:image:alt", content: "Aditri Gaur — AI-Powered Digital Creator" },
+      // Twitter
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: SITE_TITLE },
+      { name: "twitter:description", content: SITE_DESC },
+      { name: "twitter:image", content: `${SITE_URL}/og-image.png` },
+      { name: "twitter:creator", content: "@aditrigaur" },
+      // Verification placeholders — fill in when ready
+      // { name: "google-site-verification", content: "REPLACE_WITH_TOKEN" },
+      // { name: "msvalidate.01", content: "REPLACE_WITH_BING_TOKEN" },
     ],
-    links: [{ rel: "canonical", href: "/" }],
+    links: [
+      { rel: "canonical", href: SITE_URL },
+      { rel: "preload", as: "image", href: heroPortrait, fetchpriority: "high" },
+    ],
     scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Person",
-          name: "Aditri Gaur",
-          jobTitle: "AI-Powered Digital Creator",
-          email: "shriaditrigaur@gmail.com",
-          url: "/",
-          sameAs: [
-            "https://www.linkedin.com/in/aditri-gaur",
-            "https://github.com/aditri-gaur",
-          ],
-        }),
-      },
+      { type: "application/ld+json", children: JSON.stringify(PERSON_SCHEMA) },
+      { type: "application/ld+json", children: JSON.stringify(ORGANIZATION_SCHEMA) },
+      { type: "application/ld+json", children: JSON.stringify(WEBSITE_SCHEMA) },
+      { type: "application/ld+json", children: JSON.stringify(FAQ_SCHEMA) },
+      { type: "application/ld+json", children: JSON.stringify(BREADCRUMB_SCHEMA) },
     ],
   }),
   component: Portfolio,
@@ -74,6 +212,7 @@ const TOOLS = ["ChatGPT", "Gemini", "Claude", "NotebookLM", "Canva", "Google Doc
 const PROJECTS = [
   {
     img: projWebsite,
+    alt: "AI-powered personal portfolio website designed and developed by Aditri Gaur",
     tag: "Web · Personal",
     title: "AI-Powered Personal Portfolio",
     desc: "A modern responsive portfolio built to centralize services, projects and contact in one premium hub.",
@@ -81,6 +220,7 @@ const PROJECTS = [
   },
   {
     img: projInfographic,
+    alt: "Educational infographic series designed by Aditri Gaur using Canva and AI research",
     tag: "Design · Academic",
     title: "Educational Infographic Series",
     desc: "Complex research distilled into visual summaries that improve retention and accessibility for students.",
@@ -88,6 +228,7 @@ const PROJECTS = [
   },
   {
     img: projPresentation,
+    alt: "Professional PowerPoint presentation design by Aditri Gaur with AI-assisted slide writing",
     tag: "Decks · Sample",
     title: "AI-Assisted Presentation Design",
     desc: "Visually striking decks built with AI-assisted writing and modern slide design principles.",
@@ -119,6 +260,7 @@ function Portfolio() {
       <Experience />
       <Certifications />
       <Testimonials />
+      <FAQSection />
       <Contact />
       <Footer />
     </main>
@@ -138,14 +280,15 @@ function Nav() {
         scrolled ? "bg-background/85 backdrop-blur-md border-b border-border" : ""
       }`}
     >
-      <nav className="container-x mx-auto flex max-w-[1400px] items-center justify-between py-5">
-        <a href="#top" className="text-display text-sm tracking-widest">
+      <nav className="container-x mx-auto flex max-w-[1400px] items-center justify-between py-5" aria-label="Primary">
+        <a href="#top" className="text-display text-sm tracking-widest" aria-label="Aditri Gaur — home">
           AG<span className="text-accent">.</span>
         </a>
         <ul className="hidden gap-8 text-xs uppercase tracking-[0.18em] text-muted-foreground md:flex">
           <li><a href="#about" className="hover:text-foreground transition">About</a></li>
           <li><a href="#services" className="hover:text-foreground transition">Services</a></li>
           <li><a href="#work" className="hover:text-foreground transition">Work</a></li>
+          <li><a href="#faq" className="hover:text-foreground transition">FAQ</a></li>
           <li><a href="#contact" className="hover:text-foreground transition">Contact</a></li>
         </ul>
         <a href="#contact" className="pill-solid hidden md:inline-flex">Hire Me →</a>
@@ -168,22 +311,27 @@ function Hero() {
           <div className="absolute left-1/2 top-10 -translate-x-1/2">
             <img
               src={heroPortrait}
-              alt="Aditri Gaur, AI-Powered Digital Creator"
+              alt="Aditri Gaur — AI-Powered Digital Creator based in Delhi, India, specializing in websites, presentations, and AI-powered content"
               width={1366}
               height={780}
+              fetchPriority="high"
+              decoding="async"
               className="h-[58vh] w-auto max-w-none object-cover"
               style={{ maskImage: "linear-gradient(to bottom, black 70%, transparent)" }}
             />
           </div>
 
-          {/* Foreground display type — split for portrait peek-through */}
+          {/* Single H1 for SEO — visually split across two lines */}
           <h1 className="relative z-10 text-center text-display fade-up" style={{ fontSize: "clamp(3.5rem, 16vw, 14rem)" }}>
-            <span className="text-cream">ADI</span>
-            <span className="stroke-text">TRI</span>
-          </h1>
-          <h1 className="relative z-10 -mt-[0.2em] text-center text-display fade-up" style={{ fontSize: "clamp(3.5rem, 16vw, 14rem)", animationDelay: ".1s" }}>
-            <span className="stroke-text">G</span>
-            <span className="text-cream">AUR</span>
+            <span className="block">
+              <span className="text-cream">ADI</span>
+              <span className="stroke-text">TRI</span>
+            </span>
+            <span className="block -mt-[0.2em]" style={{ animationDelay: ".1s" }}>
+              <span className="stroke-text">G</span>
+              <span className="text-cream">AUR</span>
+            </span>
+            <span className="sr-only"> — AI-Powered Digital Creator</span>
           </h1>
         </div>
 
@@ -334,7 +482,7 @@ function Projects() {
           <article key={p.title} className={`grid gap-10 md:grid-cols-12 md:gap-16 ${idx % 2 ? "md:[direction:rtl]" : ""}`}>
             <div className="md:col-span-7 md:[direction:ltr]">
               <div className="relative overflow-hidden">
-                <img src={p.img} alt={p.title} width={1024} height={768} loading="lazy" className="w-full object-cover" />
+                <img src={p.img} alt={p.alt} width={1024} height={768} loading="lazy" decoding="async" className="w-full object-cover" />
               </div>
             </div>
             <div className="md:col-span-5 md:[direction:ltr] flex flex-col justify-center">
@@ -426,7 +574,7 @@ function Testimonials() {
 function Contact() {
   return (
     <section id="contact" className="container-x mx-auto max-w-[1400px] py-32 border-t border-border">
-      <SectionLabel n="08" label="Contact" />
+      <SectionLabel n="09" label="Contact" />
       <div className="grid gap-12 md:grid-cols-12">
         <div className="md:col-span-7">
           <h2 className="text-display" style={{ fontSize: "clamp(3rem, 10vw, 9rem)" }}>
@@ -469,5 +617,26 @@ function Footer() {
         <p>Designed & built with creativity + AI</p>
       </div>
     </footer>
+  );
+}
+
+function FAQSection() {
+  return (
+    <section id="faq" className="container-x mx-auto max-w-[1400px] py-32 border-t border-border" aria-labelledby="faq-heading">
+      <SectionLabel n="08" label="FAQ" />
+      <div className="grid gap-12 md:grid-cols-12">
+        <h2 id="faq-heading" className="md:col-span-5 text-display" style={{ fontSize: "clamp(2.25rem, 6vw, 5rem)" }}>
+          Frequently <span className="text-accent">asked</span>.
+        </h2>
+        <dl className="md:col-span-7 space-y-px bg-border">
+          {FAQ.map((f) => (
+            <div key={f.q} className="bg-background p-6">
+              <dt className="text-display text-lg leading-snug text-cream">{f.q}</dt>
+              <dd className="mt-3 text-sm text-muted-foreground leading-relaxed">{f.a}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
   );
 }
