@@ -172,7 +172,7 @@ export const Route = createFileRoute("/")({
     ],
     links: [
       { rel: "canonical", href: SITE_URL },
-      { rel: "preload", as: "image", href: heroPortrait, fetchpriority: "high" },
+      { rel: "preload", as: "image", href: heroPortrait, fetchPriority: "high" },
     ],
     scripts: [
       { type: "application/ld+json", children: JSON.stringify(PERSON_SCHEMA) },
