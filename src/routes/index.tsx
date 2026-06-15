@@ -212,6 +212,7 @@ const TOOLS = ["ChatGPT", "Gemini", "Claude", "NotebookLM", "Canva", "Google Doc
 const PROJECTS = [
   {
     img: projWebsite,
+    alt: "AI-powered personal portfolio website designed and developed by Aditri Gaur",
     tag: "Web · Personal",
     title: "AI-Powered Personal Portfolio",
     desc: "A modern responsive portfolio built to centralize services, projects and contact in one premium hub.",
@@ -219,6 +220,7 @@ const PROJECTS = [
   },
   {
     img: projInfographic,
+    alt: "Educational infographic series designed by Aditri Gaur using Canva and AI research",
     tag: "Design · Academic",
     title: "Educational Infographic Series",
     desc: "Complex research distilled into visual summaries that improve retention and accessibility for students.",
@@ -226,6 +228,7 @@ const PROJECTS = [
   },
   {
     img: projPresentation,
+    alt: "Professional PowerPoint presentation design by Aditri Gaur with AI-assisted slide writing",
     tag: "Decks · Sample",
     title: "AI-Assisted Presentation Design",
     desc: "Visually striking decks built with AI-assisted writing and modern slide design principles.",
