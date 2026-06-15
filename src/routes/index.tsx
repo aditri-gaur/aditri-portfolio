@@ -574,7 +574,7 @@ function Testimonials() {
 function Contact() {
   return (
     <section id="contact" className="container-x mx-auto max-w-[1400px] py-32 border-t border-border">
-      <SectionLabel n="08" label="Contact" />
+      <SectionLabel n="09" label="Contact" />
       <div className="grid gap-12 md:grid-cols-12">
         <div className="md:col-span-7">
           <h2 className="text-display" style={{ fontSize: "clamp(3rem, 10vw, 9rem)" }}>
