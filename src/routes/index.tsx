@@ -307,22 +307,27 @@ function Hero() {
           <div className="absolute left-1/2 top-10 -translate-x-1/2">
             <img
               src={heroPortrait}
-              alt="Aditri Gaur, AI-Powered Digital Creator"
+              alt="Aditri Gaur — AI-Powered Digital Creator based in Delhi, India, specializing in websites, presentations, and AI-powered content"
               width={1366}
               height={780}
+              fetchPriority="high"
+              decoding="async"
               className="h-[58vh] w-auto max-w-none object-cover"
               style={{ maskImage: "linear-gradient(to bottom, black 70%, transparent)" }}
             />
           </div>
 
-          {/* Foreground display type — split for portrait peek-through */}
+          {/* Single H1 for SEO — visually split across two lines */}
           <h1 className="relative z-10 text-center text-display fade-up" style={{ fontSize: "clamp(3.5rem, 16vw, 14rem)" }}>
-            <span className="text-cream">ADI</span>
-            <span className="stroke-text">TRI</span>
-          </h1>
-          <h1 className="relative z-10 -mt-[0.2em] text-center text-display fade-up" style={{ fontSize: "clamp(3.5rem, 16vw, 14rem)", animationDelay: ".1s" }}>
-            <span className="stroke-text">G</span>
-            <span className="text-cream">AUR</span>
+            <span className="block">
+              <span className="text-cream">ADI</span>
+              <span className="stroke-text">TRI</span>
+            </span>
+            <span className="block -mt-[0.2em]" style={{ animationDelay: ".1s" }}>
+              <span className="stroke-text">G</span>
+              <span className="text-cream">AUR</span>
+            </span>
+            <span className="sr-only"> — AI-Powered Digital Creator</span>
           </h1>
         </div>
 
