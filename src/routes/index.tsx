@@ -6,42 +6,180 @@ import projWebsite from "@/assets/project-website.jpg";
 import projInfographic from "@/assets/project-infographic.jpg";
 import projPresentation from "@/assets/project-presentation.jpg";
 
+const SITE_URL = "https://aditri-portfolio.lovable.app";
+const SITE_TITLE =
+  "Aditri Gaur | AI-Powered Digital Creator | Websites, Presentations & AI Solutions";
+const SITE_DESC =
+  "Helping students, startups, and businesses bring ideas to life through websites, presentations, branding, content creation, and AI-powered digital solutions. Based in Delhi, India.";
+const SITE_KEYWORDS = [
+  "AI Digital Creator",
+  "Portfolio Website Developer",
+  "Canva Designer",
+  "Presentation Designer",
+  "Resume Writing Service",
+  "AI Content Creator",
+  "Infographic Designer",
+  "Freelance Website Developer India",
+  "Canva Designer Delhi",
+  "AI Services India",
+  "Resume Writing India",
+  "Affordable Portfolio Website for Students",
+  "AI-Powered Content Creation Services",
+  "Professional Presentation Design Services",
+  "ATS Resume Writing Services",
+].join(", ");
+
+const FAQ = [
+  {
+    q: "What services does Aditri Gaur offer?",
+    a: "Website design and development, landing pages, PowerPoint and pitch-deck design, Canva graphics, infographics, ATS-friendly resume writing, AI content creation, prompt engineering, and research summaries.",
+  },
+  {
+    q: "Where are you based and do you work with clients outside India?",
+    a: "I'm based in Delhi, India, and work remotely with students, startups, and businesses across India and worldwide.",
+  },
+  {
+    q: "How fast can you deliver a project?",
+    a: "Most projects ship in 1–5 days. Landing pages and Canva graphics often turn around in 24–48 hours.",
+  },
+  {
+    q: "How much does a portfolio website or pitch deck cost?",
+    a: "Pricing is project-based and student-friendly. Share your brief on WhatsApp or email and you'll get a quote within 24 hours.",
+  },
+  {
+    q: "Do you use AI tools in your workflow?",
+    a: "Yes — ChatGPT, Gemini, Claude, NotebookLM, and Perplexity are part of how I research, write, and design faster without compromising quality.",
+  },
+  {
+    q: "Can you write ATS-optimized resumes?",
+    a: "Yes. Resumes are written in plain, parseable formats with keyword targeting so they pass Applicant Tracking Systems and still read well to humans.",
+  },
+];
+
+const PERSON_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Aditri Gaur",
+  jobTitle: "AI-Powered Digital Creator",
+  description: SITE_DESC,
+  email: "mailto:shriaditrigaur@gmail.com",
+  telephone: "+91-9354074676",
+  url: SITE_URL,
+  image: `${SITE_URL}/og-image.png`,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Delhi",
+    addressRegion: "DL",
+    addressCountry: "IN",
+  },
+  knowsAbout: [
+    "Web Design",
+    "Landing Pages",
+    "Presentation Design",
+    "Infographic Design",
+    "Resume Writing",
+    "AI Prompt Engineering",
+    "Content Strategy",
+    "Canva",
+  ],
+  sameAs: [
+    "https://www.linkedin.com/in/aditri-gaur-180b3940b/",
+    "https://github.com/aditri-gaur",
+  ],
+};
+
+const WEBSITE_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Aditri Gaur",
+  url: SITE_URL,
+  inLanguage: "en",
+  potentialAction: {
+    "@type": "SearchAction",
+    target: `${SITE_URL}/?q={search_term_string}`,
+    "query-input": "required name=search_term_string",
+  },
+};
+
+const ORGANIZATION_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Aditri Gaur — AI-Powered Digital Creator",
+  url: SITE_URL,
+  logo: `${SITE_URL}/favicon.ico`,
+  founder: { "@type": "Person", name: "Aditri Gaur" },
+  areaServed: { "@type": "Country", name: "India" },
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: "+91-9354074676",
+    contactType: "customer service",
+    email: "shriaditrigaur@gmail.com",
+    areaServed: "IN",
+    availableLanguage: ["English", "Hindi"],
+  },
+};
+
+const FAQ_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQ.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+
+const BREADCRUMB_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+  ],
+};
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Aditri Gaur — AI-Powered Digital Creator | Websites, Decks & AI Content" },
-      {
-        name: "description",
-        content:
-          "Aditri Gaur helps startups, students, and businesses turn ideas into modern websites, presentations, infographics, and AI-powered content. Hire an AI-Powered Digital Creator.",
-      },
-      { property: "og:title", content: "Aditri Gaur — AI-Powered Digital Creator" },
-      {
-        property: "og:description",
-        content:
-          "Websites, landing pages, presentations, infographics, and AI workflows — designed to convert.",
-      },
+      { title: SITE_TITLE },
+      { name: "description", content: SITE_DESC },
+      { name: "keywords", content: SITE_KEYWORDS },
+      { name: "author", content: "Aditri Gaur" },
+      { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
+      { name: "googlebot", content: "index, follow" },
+      // Geo / local SEO
+      { name: "geo.region", content: "IN-DL" },
+      { name: "geo.placename", content: "Delhi, India" },
+      { name: "geo.position", content: "28.6139;77.2090" },
+      { name: "ICBM", content: "28.6139, 77.2090" },
+      // Open Graph
+      { property: "og:title", content: SITE_TITLE },
+      { property: "og:description", content: SITE_DESC },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "/" },
+      { property: "og:url", content: SITE_URL },
+      { property: "og:site_name", content: "Aditri Gaur" },
+      { property: "og:locale", content: "en_IN" },
+      { property: "og:image", content: `${SITE_URL}/og-image.png` },
+      { property: "og:image:alt", content: "Aditri Gaur — AI-Powered Digital Creator" },
+      // Twitter
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: SITE_TITLE },
+      { name: "twitter:description", content: SITE_DESC },
+      { name: "twitter:image", content: `${SITE_URL}/og-image.png` },
+      { name: "twitter:creator", content: "@aditrigaur" },
+      // Verification placeholders — fill in when ready
+      // { name: "google-site-verification", content: "REPLACE_WITH_TOKEN" },
+      // { name: "msvalidate.01", content: "REPLACE_WITH_BING_TOKEN" },
     ],
-    links: [{ rel: "canonical", href: "/" }],
+    links: [
+      { rel: "canonical", href: SITE_URL },
+      { rel: "preload", as: "image", href: heroPortrait, fetchpriority: "high" },
+    ],
     scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Person",
-          name: "Aditri Gaur",
-          jobTitle: "AI-Powered Digital Creator",
-          email: "shriaditrigaur@gmail.com",
-          url: "/",
-          sameAs: [
-            "https://www.linkedin.com/in/aditri-gaur",
-            "https://github.com/aditri-gaur",
-          ],
-        }),
-      },
+      { type: "application/ld+json", children: JSON.stringify(PERSON_SCHEMA) },
+      { type: "application/ld+json", children: JSON.stringify(ORGANIZATION_SCHEMA) },
+      { type: "application/ld+json", children: JSON.stringify(WEBSITE_SCHEMA) },
+      { type: "application/ld+json", children: JSON.stringify(FAQ_SCHEMA) },
+      { type: "application/ld+json", children: JSON.stringify(BREADCRUMB_SCHEMA) },
     ],
   }),
   component: Portfolio,
