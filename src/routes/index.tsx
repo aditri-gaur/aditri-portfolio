@@ -276,14 +276,15 @@ function Nav() {
         scrolled ? "bg-background/85 backdrop-blur-md border-b border-border" : ""
       }`}
     >
-      <nav className="container-x mx-auto flex max-w-[1400px] items-center justify-between py-5">
-        <a href="#top" className="text-display text-sm tracking-widest">
+      <nav className="container-x mx-auto flex max-w-[1400px] items-center justify-between py-5" aria-label="Primary">
+        <a href="#top" className="text-display text-sm tracking-widest" aria-label="Aditri Gaur — home">
           AG<span className="text-accent">.</span>
         </a>
         <ul className="hidden gap-8 text-xs uppercase tracking-[0.18em] text-muted-foreground md:flex">
           <li><a href="#about" className="hover:text-foreground transition">About</a></li>
           <li><a href="#services" className="hover:text-foreground transition">Services</a></li>
           <li><a href="#work" className="hover:text-foreground transition">Work</a></li>
+          <li><a href="#faq" className="hover:text-foreground transition">FAQ</a></li>
           <li><a href="#contact" className="hover:text-foreground transition">Contact</a></li>
         </ul>
         <a href="#contact" className="pill-solid hidden md:inline-flex">Hire Me →</a>
