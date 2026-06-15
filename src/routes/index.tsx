@@ -481,7 +481,7 @@ function Projects() {
           <article key={p.title} className={`grid gap-10 md:grid-cols-12 md:gap-16 ${idx % 2 ? "md:[direction:rtl]" : ""}`}>
             <div className="md:col-span-7 md:[direction:ltr]">
               <div className="relative overflow-hidden">
-                <img src={p.img} alt={p.title} width={1024} height={768} loading="lazy" className="w-full object-cover" />
+                <img src={p.img} alt={p.alt} width={1024} height={768} loading="lazy" decoding="async" className="w-full object-cover" />
               </div>
             </div>
             <div className="md:col-span-5 md:[direction:ltr] flex flex-col justify-center">
