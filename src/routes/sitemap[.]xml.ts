@@ -1,8 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 
-const BASE_URL = "https://aditri-portfolio.lovable.app";
-
+const BASE_URL = "https://aditri-portfolio-7phy.vercel.app";
 interface SitemapEntry {
   path: string;
   lastmod?: string;
