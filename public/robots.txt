@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aditri-portfolio.lovable.app/sitemap.xml
+Sitemap: https://aditri-portfolio-7phy.vercel.app/sitemap.xml
