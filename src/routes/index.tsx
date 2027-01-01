@@ -7,7 +7,7 @@ import projWebsite from "@/assets/project-website.jpg";
 import projInfographic from "@/assets/project-infographic.jpg";
 import projPresentation from "@/assets/project-presentation.jpg";
 
-const SITE_URL = "https://aditri-portfolio.lovable.app";
+const SITE_URL = "https://aditri-portfolio-7phy.vercel.app";
 const SITE_TITLE =
   "Aditri Gaur | AI-Powered Digital Creator | Websites, Presentations & AI Solutions";
 const SITE_DESC =
